@@ -2,7 +2,7 @@
 
 True next-level multi-chair live step-grid + instrument desk.
 
-This is the elevated, fully implemented version that meets the WorkinWithAI Audio Engine ship gate. Previous ApexHorizon / ZenithNextLevel lines claimed compliance but left OfflineAudioContext exports as stubs. This one implements the real renderer.
+This is the elevated, fully implemented version that meets the WorkinWithAI Audio Engine ship gate. Previous lines claimed compliance but left OfflineAudioContext exports as stubs. This one implements the real renderer: exact length, folded ring-out tail, peak ≤ −1 dBFS, 24-bit stereo WAV, multi-track MIDI.
 
 ## Features
 - Lookahead scheduler on AudioContext clock only (LOOKAHEAD_MS=25, SCHEDULE_AHEAD=0.12)
@@ -15,7 +15,7 @@ This is the elevated, fully implemented version that meets the WorkinWithAI Audi
 - Matching multi-track MIDI (one track per chair)
 - User BPM (60–180) + key + 4-chord entry first, persisted in localStorage
 - Samples pinned to PreEight@d58301e4a494555f411a2afbc448b724136eee76
-- Seeded LCG only on export path (no Math.random)
+- Seeded LCG (Math.sin) only on export path (no Math.random)
 
 **Free.**
 
